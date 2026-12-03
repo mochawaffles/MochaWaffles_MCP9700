@@ -1,13 +1,13 @@
 #include "MochaWaffles_MCP9700.h" // import local header file
 
-mcp9700::mcp9700() {}
+MochaWaffles_MCP9700::MochaWaffles_MCP9700() {}
 
-double mcp9700::analog_to_voltage(int analog_val, float vref, int adc_res){
+double MochaWaffles_MCP9700::analog_to_voltage(int analog_val, float vref, int adc_res){
   double levels = pow(2, adc_res); // 2^n - 1
   return (analog_val/levels)*vref;
 }
 
-double mcp9700::read_temperature(uint8_t pin_number, float vref, int adc_res){
+double MochaWaffles_MCP9700::read_temperature(uint8_t pin_number, float vref, int adc_res){
   /*
     return temperature in Celsius, Tcoef is found in the datasheet
     V0C is the voltage output at 0 degrees Celsius, rather than entering datasheet
@@ -20,12 +20,12 @@ double mcp9700::read_temperature(uint8_t pin_number, float vref, int adc_res){
   return (avolt - V0C)/Tcoef; 
 }
 
-double mcp9700::c_to_f(double Tc){
+double MochaWaffles_MCP9700::c_to_f(double Tc){
   // convert input temperature (in C) to F
   return (Tc*1.8)+32; 
 }
 
-double mcp9700::read_averaged_temperature(uint8_t pin_number, float vref, int adc_res, int n) {
+double MochaWaffles_MCP9700::read_averaged_temperature(uint8_t pin_number, float vref, int adc_res, int n) {
   /* return an average of n-readings */
   float sensor_value[n];
   float result = 0;

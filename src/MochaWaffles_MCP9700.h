@@ -2,10 +2,10 @@
 #define MochaWaffles_MCP9700_h
 #include <Arduino.h>
 
-class mcp9700 {
+class MochaWaffles_MCP9700 {
 
 public:
-  mcp9700();
+  MochaWaffles_MCP9700();
   double read_temperature(uint8_t pin_number, float vref, int adc_res);
   double read_averaged_temperature(uint8_t pin_number, float vref, int adc_res, int n);
   double c_to_f(double Tc);
