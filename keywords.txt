@@ -1,0 +1,4 @@
+mcp9700 KEYWORD1
+read_temperature    KEYWORD2
+read_averaged_temperature   KEYWORD2
+c_to_f  KEYWORD2
